@@ -2,13 +2,13 @@ name: Generate RSS Feed
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       num_videos:
         description: "Number of videos per feed"
         required: false
-        default: "10"
+        default: "3"
 
 permissions:
   contents: read
@@ -45,7 +45,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           YT_COOKIES: ${{ secrets.YT_COOKIES }}
-        run: python generate_feed.py -n "${{ inputs.num_videos || '10' }}"
+        run: python generate_feed.py -n "${{ inputs.num_videos || '3' }}"
 
       - name: Prepare Pages output
         run: |
